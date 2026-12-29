@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phạm Thị Thúy Hường | Quản trị Dịch vụ Du lịch &amp; Hồ sơ số</title>
+    <meta name="description" content="Hồ sơ học tập lưu trữ 6 bài thực hành học phần Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo của Phạm Thị Thúy Hường (MSV: 25031622), lớp K70 QTDVDLVLH, Khoa Du lịch học, Trường ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           COASTAL JOURNAL & TRAVEL POSTCARD — PHẠM THỊ THÚY HƯỜNG (K70 QTDVDLVLH)
+           Bảng màu xanh vịnh biển, cát vàng túi cói, san hô má hồng & xanh lá dừa
+           phối hài hòa với ảnh chân dung biển avatar.jpg và tinh thần ngành Du lịch.
+           ========================================================================== */
+        :root {
+            --bg-mist: #F3F8FA;
+            --bg-canvas: #F8FBFD;
+            --bg-sand-wash: #FAF4EB;
+            --surface: #FFFDFB;
+            --surface-pure: #FFFFFF;
+
+            --text-main: #152B34;
+            --text-body: #324C56;
+            --text-muted: #56707A;
+
+            --ocean: #136B7E;
+            --ocean-deep: #0C4B59;
+            --ocean-light: #E6F4F7;
+            --ocean-border: #B5DAE2;
+
+            --sand: #B07734;
+            --sand-deep: #7E511D;
+            --sand-light: #FBF2E4;
+            --sand-border: #E8CFA8;
+
+            --coral: #C75D4E;
+            --coral-deep: #943D31;
+            --coral-light: #FCEEEB;
+            --coral-border: #F0C5BE;
+
+            --palm: #2D755E;
+            --palm-deep: #1D5241;
+            --palm-light: #E8F4EF;
+            --palm-border: #B4D7CA;
+
+            --border-subtle: #DCE7EB;
+            --shadow-soft: 0 12px 32px rgba(21, 43, 52, 0.07), 0 2px 8px rgba(21, 43, 52, 0.04);
+            --shadow-hover: 0 22px 46px rgba(19, 107, 126, 0.14), 0 6px 16px rgba(21, 43, 52, 0.06);
+            --shadow-sticker: drop-shadow(0 9px 15px rgba(21, 43, 52, 0.13));
+
+            --radius-lg: 28px;
+            --radius-md: 20px;
+            --radius-pill: 999px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: all 0.36s var(--ease);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(rgba(19, 107, 126, 0.085) 1.15px, transparent 1.15px),
+                radial-gradient(circle at 6% 8%, rgba(181, 218, 226, 0.44), transparent 36%),
+                radial-gradient(circle at 92% 10%, rgba(232, 207, 168, 0.38), transparent 35%),
+                radial-gradient(circle at 86% 82%, rgba(240, 197, 190, 0.28), transparent 38%),
+                linear-gradient(160deg, var(--bg-mist) 0%, var(--bg-canvas) 45%, var(--bg-sand-wash) 100%);
+            background-size: 30px 30px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.75;
+            overflow-x: hidden;
+            position: relative;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Ánh sáng nền nhẹ mang hơi thở gió biển */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(105px);
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.52;
+            animation: orbDrift 20s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 480px;
+            height: 480px;
+            background: #CBE8EE;
+            top: -140px;
+            left: -120px;
+        }
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: #F4DFBF;
+            top: 28%;
+            right: -130px;
+            animation-delay: -7s;
+        }
+        .orb-3 {
+            width: 440px;
+            height: 440px;
+            background: #C8E6DB;
+            bottom: -130px;
+            left: 12%;
+            animation-delay: -12s;
+        }
+
+        @keyframes orbDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -24px) scale(1.07); }
+        }
+
+        /* Đường bay nét đứt mờ làm nền du lịch */
+        .flight-trail-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.24;
+        }
+
+        /* Thanh tiến trình đọc trên cùng */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--ocean) 0%, var(--palm) 38%, var(--sand) 72%, var(--coral) 100%);
+            z-index: 1200;
+            border-radius: 0 999px 999px 0;
+            box-shadow: 0 1px 10px rgba(19, 107, 126, 0.32);
+            transition: width 0.08s linear;
+        }
+
+        /* 6 STICKER DU LỊCH & VĂN HÓA BAY NHẸ HAI BÊN LỀ */
+        .travel-sticker {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            user-select: none;
+            filter: var(--shadow-sticker);
+            opacity: 0.94;
+        }
+        .stk-plane {
+            top: 11%;
+            left: 1.2%;
+            width: 104px;
+            animation: planeDrift 6.4s ease-in-out infinite alternate;
+        }
+        .stk-camera {
+            top: 12%;
+            right: 1.4%;
+            width: 98px;
+            animation: gentleBob 7.2s ease-in-out infinite alternate;
+        }
+        .stk-suitcase {
+            top: 44%;
+            left: 1.1%;
+            width: 94px;
+            animation: gentleRock 6.8s ease-in-out infinite alternate-reverse;
+            transform-origin: 50% 80%;
+        }
+        .stk-compass {
+            top: 46%;
+            right: 1.5%;
+            width: 96px;
+            animation: gentleSpin 8.4s ease-in-out infinite alternate;
+        }
+        .stk-passport {
+            bottom: 6%;
+            left: 1.4%;
+            width: 100px;
+            animation: gentleRock 7.4s ease-in-out infinite alternate;
+        }
+        .stk-food {
+            bottom: 6%;
+            right: 1.6%;
+            width: 98px;
+            animation: gentleBob 6.6s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes planeDrift {
+            0% { transform: translate(0, 0) rotate(-6deg); }
+            100% { transform: translate(10px, -12px) rotate(4deg); }
+        }
+        @keyframes gentleBob {
+            0% { transform: translateY(0) rotate(3deg); }
+            100% { transform: translateY(-12px) rotate(-4deg); }
+        }
+        @keyframes gentleRock {
+            0% { transform: rotate(-7deg) translateY(0); }
+            100% { transform: rotate(6deg) translateY(-8px); }
+        }
+        @keyframes gentleSpin {
+            0% { transform: rotate(-10deg) scale(0.98); }
+            100% { transform: rotate(10deg) scale(1.03); }
+        }
+
+        /* THANH MENU DÍNH */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            padding: 12px 20px;
+            background: rgba(248, 251, 253, 0.86);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(19, 107, 126, 0.14);
+        }
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+        .nav-brand-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--ocean) 0%, var(--palm) 58%, var(--sand) 100%);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            box-shadow: 0 5px 14px rgba(19, 107, 126, 0.25);
+        }
+        .nav-links {
+            display: flex;
+            gap: 5px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            transition: var(--transition);
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .nav-links a:hover {
+            color: var(--ocean-deep);
+            background: rgba(255, 255, 255, 0.85);
+            border-color: var(--ocean-border);
+        }
+        .nav-links a.active {
+            color: #FFFFFF;
+            background: var(--ocean);
+            border-color: var(--ocean);
+            box-shadow: 0 6px 14px rgba(19, 107, 126, 0.26);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 44px 22px 76px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.22fr 0.88fr;
+            gap: 50px;
+            align-items: center;
+            padding: 24px 0 46px;
+            min-height: 60vh;
+            scroll-margin-top: 86px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-pure);
+            color: var(--ocean-deep);
+            border: 1px solid var(--ocean-border);
+            padding: 6px 15px;
+            border-radius: var(--radius-pill);
+            font-size: 11.8px;
+            font-weight: 700;
+            letter-spacing: 0.045em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(19, 107, 126, 0.09);
+        }
+        .hero-eyebrow svg {
+            width: 15px;
+            height: 15px;
+            color: var(--ocean);
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: clamp(34px, 4.4vw, 50px);
+            font-weight: 800;
+            line-height: 1.24;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+        .hero-title .name-accent {
+            position: relative;
+            display: inline-block;
+            color: var(--ocean-deep);
+        }
+        .hero-title .name-accent::after {
+            content: '';
+            position: absolute;
+            left: -3px;
+            right: -3px;
+            bottom: 4px;
+            height: 12px;
+            background: linear-gradient(90deg, rgba(176, 119, 52, 0.30), rgba(199, 93, 78, 0.22), rgba(45, 117, 94, 0.22));
+            border-radius: 999px;
+            z-index: -1;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 9px;
+            margin-bottom: 22px;
+        }
+        .meta-pill {
+            font-size: 12.6px;
+            font-weight: 700;
+            padding: 5px 13px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-pure);
+            color: var(--text-body);
+        }
+        .meta-pill.ocean {
+            background: var(--ocean-light);
+            color: var(--ocean-deep);
+            border-color: var(--ocean-border);
+        }
+        .meta-pill.sand {
+            background: var(--sand-light);
+            color: var(--sand-deep);
+            border-color: var(--sand-border);
+        }
+        .meta-pill.palm {
+            background: var(--palm-light);
+            color: var(--palm-deep);
+            border-color: var(--palm-border);
+        }
+
+        .hero-intro {
+            font-size: 15.3px;
+            color: var(--text-body);
+            line-height: 1.82;
+            margin-bottom: 13px;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 24px;
+            border-radius: var(--radius-pill);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ocean) 0%, var(--ocean-deep) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px rgba(19, 107, 126, 0.28);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(12, 75, 89, 0.34);
+            background: linear-gradient(135deg, var(--palm) 0%, var(--ocean-deep) 100%);
+        }
+        .btn-secondary {
+            background: var(--surface-pure);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-subtle);
+            box-shadow: 0 6px 14px rgba(21, 43, 52, 0.05);
+        }
+        .btn-secondary:hover {
+            border-color: var(--ocean);
+            color: var(--ocean-deep);
+            background: var(--ocean-light);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(19, 107, 126, 0.14);
+        }
+
+        /* Dải thống kê nhanh dưới hero */
+        .hero-stats {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1.5px dashed var(--border-subtle);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .h-stat {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border-subtle);
+            border-radius: 17px;
+            padding: 13px 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .h-stat:hover {
+            transform: translateY(-4px);
+            border-color: var(--ocean-border);
+            box-shadow: 0 10px 20px rgba(19, 107, 126, 0.10);
+        }
+        .h-stat strong {
+            display: block;
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--ocean);
+            line-height: 1.15;
+            margin-bottom: 3px;
+        }
+        .h-stat:nth-child(2) strong { color: var(--sand-deep); }
+        .h-stat:nth-child(3) strong { color: var(--palm-deep); }
+        .h-stat:nth-child(4) strong { color: var(--coral-deep); }
+        .h-stat span {
+            display: block;
+            font-size: 11.4px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.32;
+        }
+
+        /* KHUNG ẢNH CHÂN DUNG KIỂU BƯU THIẾP DU LỊCH (4:5, CĂN MẶT/ĐẦU & TÚI CÓI) */
+        .avatar-stage {
+            position: relative;
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 14px 22px;
+        }
+        .avatar-backdrop {
+            position: absolute;
+            inset: 26px 4px 22px 22px;
+            border-radius: 34px;
+            background: linear-gradient(150deg, #D5ECF1 0%, #F4E6CF 54%, #F3D9D3 100%);
+            transform: rotate(-3.4deg);
+            border: 1px solid rgba(19, 107, 126, 0.16);
+            z-index: 0;
+            transition: var(--transition);
+        }
+        .avatar-stage:hover .avatar-backdrop {
+            transform: rotate(-1.2deg) scale(1.015);
+        }
+        /* Miếng băng dính giấy kiểu sợi cói biển */
+        .washi-tape {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.2deg);
+            width: 116px;
+            height: 26px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(176, 119, 52, 0.28),
+                rgba(176, 119, 52, 0.28) 6px,
+                rgba(248, 232, 204, 0.65) 6px,
+                rgba(248, 232, 204, 0.65) 12px
+            );
+            border: 1px solid rgba(176, 119, 52, 0.34);
+            border-radius: 4px;
+            backdrop-filter: blur(2px);
+            z-index: 4;
+        }
+        .avatar-frame {
+            position: relative;
+            z-index: 2;
+            border-radius: 30px;
+            padding: 11px 11px 18px;
+            background: var(--surface);
+            border: 1.5px solid #FFFFFF;
+            outline: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+        .avatar-stage:hover .avatar-frame {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .avatar-inner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 21px;
+            overflow: hidden;
+            background: #E2EEF1;
+        }
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 86%;
+            display: block;
+            transition: transform 0.65s var(--ease);
+        }
+        .avatar-stage:hover .avatar-inner img {
+            transform: scale(1.035);
+        }
+
+        /* Nhãn ghim thông tin sinh viên dưới khung ảnh (không che mặt hay trang phục) */
+        .avatar-caption-card {
+            position: relative;
+            z-index: 3;
+            margin: -14px auto 0;
+            width: 90%;
+            background: rgba(255, 253, 251, 0.97);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid var(--ocean-border);
+            border-radius: 18px;
+            padding: 12px 15px;
+            box-shadow: 0 12px 26px rgba(21, 43, 52, 0.11);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .cap-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+        .cap-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--palm);
+            box-shadow: 0 0 0 4px rgba(45, 117, 94, 0.18);
+            flex-shrink: 0;
+        }
+        .cap-name {
+            font-size: 12.6px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            display: block;
+        }
+        .cap-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: block;
+        }
+        .cap-code {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 12.2px;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            background: var(--ocean-light);
+            border: 1px solid var(--ocean-border);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            flex-shrink: 0;
+        }
+
+        /* 2 sticker mini ghim góc khung ảnh */
+        .pin-charm {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 12px rgba(21, 43, 52, 0.16));
+        }
+        .pin-shell-corner {
+            top: 2px;
+            right: -8px;
+            width: 62px;
+            animation: pinSway 4.9s ease-in-out infinite alternate;
+        }
+        .pin-tag-corner {
+            bottom: 68px;
+            left: -20px;
+            width: 116px;
+            animation: pinBob 5.3s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes pinSway {
+            0% { transform: rotate(5deg) translateY(0); }
+            100% { transform: rotate(14deg) translateY(-6px); }
+        }
+        @keyframes pinBob {
+            0% { transform: rotate(-8deg) translateY(0); }
+            100% { transform: rotate(-2deg) translateY(-7px); }
+        }
+
+        /* TIÊU ĐỀ SECTION */
+        .section-block {
+            margin-top: 86px;
+            scroll-margin-top: 86px;
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.4px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ocean-deep);
+            background: var(--ocean-light);
+            border: 1px solid var(--ocean-border);
+            padding: 5px 14px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 12px;
+        }
+        .section-kicker.sand {
+            color: var(--sand-deep);
+            background: var(--sand-light);
+            border-color: var(--sand-border);
+        }
+        .section-kicker.palm {
+            color: var(--palm-deep);
+            background: var(--palm-light);
+            border-color: var(--palm-border);
+        }
+        .section-head h2 {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: clamp(27px, 3.4vw, 37px);
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.28;
+            letter-spacing: -0.015em;
+        }
+        .section-head p {
+            max-width: 640px;
+            margin: 10px auto 0;
+            font-size: 14.8px;
+            color: var(--text-muted);
+        }
+
+        /* SECTION SỞ THÍCH CÁ NHÂN (GRID 3x2) */
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .hobby-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 26px 24px 24px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .hobby-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--ocean);
+        }
+        .hobby-card.sand::before { background: var(--sand); }
+        .hobby-card.coral::before { background: var(--coral); }
+        .hobby-card.palm::before { background: var(--palm); }
+
+        .hobby-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--ocean-border);
+        }
+        .hobby-card.sand:hover { border-color: var(--sand-border); }
+        .hobby-card.coral:hover { border-color: var(--coral-border); }
+        .hobby-card.palm:hover { border-color: var(--palm-border); }
+
+        .hobby-icon-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .hobby-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: var(--ocean-light);
+            color: var(--ocean-deep);
+            border: 1px solid var(--ocean-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .hobby-card.sand .hobby-icon-box {
+            background: var(--sand-light);
+            color: var(--sand-deep);
+            border-color: var(--sand-border);
+        }
+        .hobby-card.coral .hobby-icon-box {
+            background: var(--coral-light);
+            color: var(--coral-deep);
+            border-color: var(--coral-border);
+        }
+        .hobby-card.palm .hobby-icon-box {
+            background: var(--palm-light);
+            color: var(--palm-deep);
+            border-color: var(--palm-border);
+        }
+        .hobby-card:hover .hobby-icon-box {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .hobby-icon-box svg {
+            width: 23px;
+            height: 23px;
+        }
+        .hobby-num {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 11.4px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--ocean-light);
+            color: var(--ocean-deep);
+        }
+        .hobby-card.sand .hobby-num { background: var(--sand-light); color: var(--sand-deep); }
+        .hobby-card.coral .hobby-num { background: var(--coral-light); color: var(--coral-deep); }
+        .hobby-card.palm .hobby-num { background: var(--palm-light); color: var(--palm-deep); }
+
+        .hobby-card h3 {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 18.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+        .hobby-card p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.72;
+        }
+
+        .hobby-pills-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+        }
+        .interest-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface-pure);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-body);
+            padding: 7px 15px;
+            border-radius: var(--radius-pill);
+            font-size: 12.8px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(21, 43, 52, 0.04);
+            transition: var(--transition);
+        }
+        .interest-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--ocean-border);
+            color: var(--ocean-deep);
+            background: var(--ocean-light);
+        }
+        .interest-pill svg {
+            width: 14px;
+            height: 14px;
+            color: var(--ocean);
+        }
+        .interest-pill:nth-child(2n) svg { color: var(--sand); }
+        .interest-pill:nth-child(3n) svg { color: var(--coral); }
+        .interest-pill:nth-child(4n) svg { color: var(--palm); }
+
+        /* SECTION ĐỊNH HƯỚNG TƯƠNG LAI & MỤC TIÊU */
+        .goals-wrapper {
+            background: linear-gradient(135deg, #FFFFFF 0%, #EFF8FA 48%, #FAF2E6 100%);
+            border-radius: 32px;
+            border: 1.5px solid #FFFFFF;
+            outline: 1px solid var(--border-subtle);
+            padding: 46px 42px;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1.24fr 0.96fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .goals-wave-decor {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 62px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .goals-content {
+            position: relative;
+            z-index: 1;
+        }
+        .goals-content h3 {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: clamp(24px, 2.9vw, 31px);
+            font-weight: 800;
+            color: var(--ocean-deep);
+            margin-bottom: 14px;
+            line-height: 1.28;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .goals-content p {
+            font-size: 14.8px;
+            color: var(--text-body);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .focus-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0 18px;
+        }
+        .focus-tag {
+            font-size: 12.1px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--ocean-light);
+            color: var(--ocean-deep);
+            border: 1px solid var(--ocean-border);
+        }
+        .focus-tag.sand { background: var(--sand-light); color: var(--sand-deep); border-color: var(--sand-border); }
+        .focus-tag.palm { background: var(--palm-light); color: var(--palm-deep); border-color: var(--palm-border); }
+        .focus-tag.coral { background: var(--coral-light); color: var(--coral-deep); border-color: var(--coral-border); }
+
+        .roadmap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .roadmap-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--border-subtle);
+            padding: 12px 15px;
+            border-radius: 15px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+        .roadmap-step:hover {
+            transform: translateX(6px);
+            border-color: var(--ocean-border);
+            box-shadow: 0 8px 18px rgba(19, 107, 126, 0.08);
+        }
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: var(--ocean);
+            color: #FFFFFF;
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 12.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .roadmap-step:nth-child(2) .step-num { background: var(--palm); }
+        .roadmap-step:nth-child(3) .step-num { background: var(--sand); }
+        .roadmap-step:nth-child(4) .step-num { background: var(--coral); }
+
+        .quote-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .motto-card {
+            background: var(--surface-pure);
+            border: 1.5px solid var(--sand-border);
+            border-radius: 24px;
+            padding: 30px 26px 24px;
+            box-shadow: 0 12px 26px rgba(176, 119, 52, 0.11);
+            position: relative;
+        }
+        .motto-mark {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 62px;
+            line-height: 0.65;
+            color: rgba(19, 107, 126, 0.22);
+            position: absolute;
+            top: 20px;
+            left: 18px;
+            user-select: none;
+        }
+        .motto-card blockquote {
+            position: relative;
+            z-index: 1;
+            font-family: 'Bitter', Georgia, serif;
+            font-style: italic;
+            font-size: 16.5px;
+            font-weight: 500;
+            line-height: 1.72;
+            color: var(--text-main);
+            padding-top: 18px;
+            margin-bottom: 14px;
+        }
+        .motto-author {
+            font-size: 12.4px;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .motto-author::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--coral);
+            border-radius: 999px;
+        }
+
+        .stamp-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .goal-stamp {
+            background: var(--surface-pure);
+            border: 1.5px dashed var(--ocean-border);
+            border-radius: 18px;
+            padding: 15px 12px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .goal-stamp:nth-child(2) { border-color: var(--coral-border); }
+        .goal-stamp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(21, 43, 52, 0.08);
+        }
+        .goal-stamp svg {
+            width: 22px;
+            height: 22px;
+            margin-bottom: 6px;
+            color: var(--ocean);
+        }
+        .goal-stamp:nth-child(2) svg { color: var(--coral); }
+        .goal-stamp strong {
+            display: block;
+            font-size: 12.6px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+        .goal-stamp span {
+            font-size: 11.3px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .purpose-strip {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--palm-border);
+            border-left: 4px solid var(--palm);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 12.8px;
+            color: var(--text-body);
+            line-height: 1.66;
+        }
+        .purpose-strip strong {
+            color: var(--palm-deep);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 12.5px;
+            letter-spacing: 0.02em;
+        }
+
+        /* BỘ LỌC 6 BÀI THỰC HÀNH */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 36px;
+        }
+        .filter-btn {
+            background: var(--surface-pure);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-body);
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-btn:hover {
+            border-color: var(--ocean);
+            color: var(--ocean-deep);
+            background: var(--ocean-light);
+        }
+        .filter-btn.active {
+            background: var(--ocean);
+            border-color: var(--ocean);
+            color: #FFFFFF;
+            box-shadow: 0 6px 14px rgba(19, 107, 126, 0.25);
+        }
+
+        /* LƯỚI 6 BÀI SO LE */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px 34px;
+            padding-bottom: 28px;
+        }
+        .project-grid.stagger-on .project-card:nth-child(even) {
+            transform: translateY(30px);
+        }
+        .project-card {
+            background: var(--surface-pure);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 26px;
+            padding: 30px 28px 25px;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.36s var(--ease), box-shadow 0.36s var(--ease), border-color 0.36s var(--ease), opacity 0.45s var(--ease);
+        }
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--ocean);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s var(--ease);
+        }
+        .project-card[data-accent="sand"]::after { background: var(--sand); }
+        .project-card[data-accent="palm"]::after { background: var(--palm); }
+        .project-card[data-accent="coral"]::after { background: var(--coral); }
+        .project-card:hover::after,
+        .project-card:focus-visible::after {
+            transform: scaleX(1);
+        }
+        .project-card.is-hidden {
+            display: none;
+        }
+        .project-card:hover, .project-card:focus-visible {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--ocean);
+            outline: none;
+        }
+        .project-card[data-accent="sand"]:hover { border-color: var(--sand); }
+        .project-card[data-accent="palm"]:hover { border-color: var(--palm); }
+        .project-card[data-accent="coral"]:hover { border-color: var(--coral); }
+
+        .project-grid.stagger-on .project-card:nth-child(even):hover,
+        .project-grid.stagger-on .project-card:nth-child(even):focus-visible {
+            transform: translateY(22px);
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 13px;
+            border-radius: var(--radius-pill);
+            background: var(--ocean-light);
+            color: var(--ocean-deep);
+            border: 1px solid var(--ocean-border);
+            letter-spacing: 0.03em;
+        }
+        .project-card[data-accent="sand"] .week-badge {
+            background: var(--sand-light);
+            color: var(--sand-deep);
+            border-color: var(--sand-border);
+        }
+        .project-card[data-accent="palm"] .week-badge {
+            background: var(--palm-light);
+            color: var(--palm-deep);
+            border-color: var(--palm-border);
+        }
+        .project-card[data-accent="coral"] .week-badge {
+            background: var(--coral-light);
+            color: var(--coral-deep);
+            border-color: var(--coral-border);
+        }
+
+        .card-sticker-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: var(--ocean-light);
+            border: 1.5px solid var(--ocean-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ocean-deep);
+            transform: rotate(6deg);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .project-card:nth-child(even) .card-sticker-badge { transform: rotate(-6deg); }
+        .project-card[data-accent="sand"] .card-sticker-badge { color: var(--sand-deep); background: var(--sand-light); border-color: var(--sand-border); }
+        .project-card[data-accent="palm"] .card-sticker-badge { color: var(--palm-deep); background: var(--palm-light); border-color: var(--palm-border); }
+        .project-card[data-accent="coral"] .card-sticker-badge { color: var(--coral-deep); background: var(--coral-light); border-color: var(--coral-border); }
+        .project-card:hover .card-sticker-badge { transform: rotate(0deg) scale(1.1); }
+        .card-sticker-badge svg { width: 22px; height: 22px; }
+
+        .proj-title {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.36;
+            margin-bottom: 10px;
+        }
+        .proj-desc {
+            font-size: 14.1px;
+            color: var(--text-body);
+            line-height: 1.74;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+        .proj-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .mini-tag {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-mist);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+        }
+        .proj-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 12.6px;
+        }
+        .proj-date { color: var(--text-muted); font-weight: 600; }
+        .proj-read {
+            font-weight: 700;
+            color: var(--ocean-deep);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.28s var(--ease);
+        }
+        .project-card[data-accent="sand"] .proj-read { color: var(--sand-deep); }
+        .project-card[data-accent="palm"] .proj-read { color: var(--palm-deep); }
+        .project-card[data-accent="coral"] .proj-read { color: var(--coral-deep); }
+        .project-card:hover .proj-read { gap: 10px; }
+
+        /* KHO LƯU TRỮ 6 FILE PDF */
+        .library-section {
+            margin-top: 104px;
+            scroll-margin-top: 86px;
+        }
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .pdf-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--surface-pure);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: 0 6px 18px rgba(21, 43, 52, 0.05);
+            transition: var(--transition);
+        }
+        .pdf-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--ocean);
+            background: var(--ocean-light);
+            box-shadow: var(--shadow-hover);
+        }
+        .pdf-icon-wrap {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--sand-light);
+            border: 1px solid var(--sand-border);
+            color: var(--sand-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 9.8px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .pdf-card:hover .pdf-icon-wrap {
+            background: var(--ocean);
+            border-color: var(--ocean);
+            color: #FFFFFF;
+        }
+        .pdf-icon-wrap svg { width: 17px; height: 17px; margin-bottom: 1px; }
+        .pdf-info { min-width: 0; flex: 1; }
+        .pdf-week-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: var(--ocean-deep);
+            display: block;
+            margin-bottom: 2px;
+        }
+        .pdf-name {
+            font-size: 13.8px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.38;
+            display: block;
+        }
+        .pdf-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
+        }
+        .pdf-arrow {
+            color: var(--text-muted);
+            font-size: 17px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .pdf-card:hover .pdf-arrow {
+            color: var(--ocean-deep);
+            transform: translate(3px, -3px);
+        }
+
+        /* LỜI KẾT */
+        .conclusion {
+            margin-top: 90px;
+            scroll-margin-top: 86px;
+            background: var(--surface);
+            border: 1.5px solid #FFFFFF;
+            outline: 1px solid var(--border-subtle);
+            border-radius: 32px;
+            padding: 62px 48px 46px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+        .conclusion-seal {
+            position: absolute;
+            top: -38px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 78px;
+            height: 78px;
+            filter: drop-shadow(0 8px 14px rgba(19, 107, 126, 0.18));
+        }
+        .conclusion h3 {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: clamp(25px, 3vw, 32px);
+            font-weight: 800;
+            color: var(--ocean-deep);
+            margin-bottom: 18px;
+        }
+        .conclusion p {
+            max-width: 760px;
+            margin: 0 auto 14px;
+            font-size: 15px;
+            color: var(--text-body);
+            line-height: 1.84;
+            text-align: justify;
+            text-align-last: center;
+        }
+        .sign-wrap {
+            margin-top: 24px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .sign-name {
+            font-family: 'Bitter', Georgia, serif;
+            font-style: italic;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--ocean);
+        }
+        .sign-sub {
+            font-size: 12.6px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .site-footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 12.6px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        /* NÚT CUỘN LÊN ĐẦU TRANG CÓ VÒNG TIẾN TRÌNH */
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--surface-pure);
+            color: var(--ocean-deep);
+            border: none;
+            box-shadow: 0 10px 24px rgba(19, 107, 126, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: var(--transition);
+            z-index: 800;
+        }
+        .back-to-top svg.progress-ring {
+            position: absolute;
+            inset: 0;
+            width: 48px;
+            height: 48px;
+            transform: rotate(-90deg);
+        }
+        .back-to-top .ring-track {
+            fill: none;
+            stroke: var(--ocean-light);
+            stroke-width: 3;
+        }
+        .back-to-top .ring-fill {
+            fill: none;
+            stroke: var(--ocean);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 132;
+            stroke-dashoffset: 132;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            background: var(--ocean);
+            color: #FFFFFF;
+            transform: translateY(-4px);
+        }
+        .back-to-top:hover .ring-track { stroke: rgba(255,255,255,0.28); }
+        .back-to-top:hover .ring-fill { stroke: #FFFFFF; }
+
+        /* HIỆU ỨNG CUỘN FADE-UP + STAGGER */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+            transition-delay: var(--delay, 0ms);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MODAL CHI TIẾT (ĐỒNG BỘ MÀU THEO TỪNG TUẦN) */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(16, 36, 44, 0.56);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .modal.is-open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            --m-main: var(--ocean);
+            --m-deep: var(--ocean-deep);
+            --m-light: var(--ocean-light);
+            --m-border: var(--ocean-border);
+
+            background: var(--surface);
+            width: 100%;
+            max-width: 750px;
+            max-height: 88vh;
+            overflow-y: auto;
+            border-radius: 30px;
+            padding: 40px 42px 34px;
+            position: relative;
+            border: 1.5px solid var(--m-border);
+            box-shadow: 0 30px 64px rgba(10, 26, 32, 0.28);
+            animation: modalPop 0.32s var(--ease);
+        }
+        .modal-content[data-accent="sand"] {
+            --m-main: var(--sand);
+            --m-deep: var(--sand-deep);
+            --m-light: var(--sand-light);
+            --m-border: var(--sand-border);
+        }
+        .modal-content[data-accent="palm"] {
+            --m-main: var(--palm);
+            --m-deep: var(--palm-deep);
+            --m-light: var(--palm-light);
+            --m-border: var(--palm-border);
+        }
+        .modal-content[data-accent="coral"] {
+            --m-main: var(--coral);
+            --m-deep: var(--coral-deep);
+            --m-light: var(--coral-light);
+            --m-border: var(--coral-border);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(24px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--surface-pure);
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .close-btn:hover {
+            background: var(--coral);
+            border-color: var(--coral);
+            color: #FFFFFF;
+            transform: rotate(90deg);
+        }
+        .modal-sub {
+            display: inline-block;
+            font-size: 11.4px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--m-deep);
+            background: var(--m-light);
+            border: 1px solid var(--m-border);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 10px;
+        }
+        .modal-title {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.32;
+            padding-right: 44px;
+            margin-bottom: 8px;
+        }
+        .modal-context {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1.5px dashed var(--border-subtle);
+        }
+        .log-section { margin-bottom: 18px; }
+        .log-section h4 {
+            font-family: 'Bitter', Georgia, serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--m-deep);
+            margin-bottom: 10px;
+        }
+        .log-list { list-style: none; }
+        .log-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 14.2px;
+            color: var(--text-body);
+            line-height: 1.72;
+        }
+        .log-list li::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 9px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--m-main);
+        }
+        .modal-pdf-wrap {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1.5px dashed var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .modal-file-tag {
+            font-size: 12.6px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .modal-pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--m-main);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: var(--radius-pill);
+            font-size: 13.4px;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(21, 43, 52, 0.16);
+            transition: var(--transition);
+        }
+        .modal-pdf-btn:hover {
+            background: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .travel-sticker { opacity: 0.34; transform: scale(0.76); }
+            .stk-suitcase, .stk-compass { display: none; }
+        }
+        @media (max-width: 920px) {
+            .hobby-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 38px;
+                min-height: auto;
+                padding-top: 14px;
+            }
+            .hero-intro { max-width: 100%; }
+            .avatar-stage { max-width: 350px; }
+            .goals-wrapper {
+                grid-template-columns: 1fr;
+                padding: 36px 26px;
+            }
+            .project-grid,
+            .library-grid { grid-template-columns: 1fr; }
+            .project-grid.stagger-on .project-card:nth-child(even),
+            .project-grid.stagger-on .project-card:nth-child(even):hover,
+            .project-grid.stagger-on .project-card:nth-child(even):focus-visible {
+                transform: translateY(0);
+            }
+            .travel-sticker { display: none; }
+        }
+        @media (max-width: 640px) {
+            .nav-inner { justify-content: center; }
+            .nav-links { gap: 4px; }
+            .nav-links a { font-size: 12.4px; padding: 6px 10px; }
+            .container { padding: 28px 16px 56px; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+            .hobby-grid { grid-template-columns: 1fr; gap: 16px; }
+            .conclusion { padding: 50px 20px 36px; }
+            .conclusion p { text-align: left; text-align-last: left; }
+            .modal-content { padding: 30px 20px 24px; }
+            .pin-tag-corner { left: -8px; width: 102px; }
+            .pin-shell-corner { right: -4px; width: 52px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- ÁNH SÁNG NỀN GIÓ BIỂN & ĐƯỜNG BAY MỜ -->
+    <div class="ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb orb-2" aria-hidden="true"></div>
+    <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+    <svg class="flight-trail-bg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-40 240 C 260 120, 480 420, 820 260 C 1100 130, 1290 290, 1500 160" stroke="#136B7E" stroke-width="2" stroke-dasharray="8 11" stroke-linecap="round"/>
+        <path d="M-30 700 C 290 560, 560 820, 920 620 C 1160 490, 1320 680, 1480 540" stroke="#B07734" stroke-width="1.8" stroke-dasharray="6 12" stroke-linecap="round"/>
+    </svg>
+
+    <!-- 6 STICKER DECOR DU LỊCH & ẨM THỰC VĂN HÓA -->
+    <!-- 1. Máy bay giấy -->
+    <svg class="travel-sticker stk-plane" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 78 C28 70, 38 60, 50 56" stroke="#136B7E" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+        <circle cx="14" cy="76" r="4.5" fill="#F0C5BE" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="M26 48 L104 20 L80 80 L61 59 L26 48Z" fill="#136B7E" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M104 20 L55 56 L61 74 L68 62 L104 20Z" fill="#63B3C4"/>
+        <circle cx="80" cy="40" r="2.2" fill="#FFFFFF" opacity="0.8"/>
+    </svg>
+
+    <!-- 2. Máy ảnh du lịch -->
+    <svg class="travel-sticker stk-camera" viewBox="0 0 116 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="16" y="26" width="84" height="58" rx="16" fill="#FAF2E4" stroke="#FFFFFF" stroke-width="8"/>
+        <path d="M36 26 L44 14 H72 L80 26 Z" fill="#C75D4E" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="84" cy="40" r="5" fill="#C75D4E"/>
+        <rect x="26" y="38" width="12" height="8" rx="3" fill="#B07734"/>
+        <circle cx="58" cy="56" r="19" fill="#136B7E" stroke="#FFFFFF" stroke-width="5"/>
+        <circle cx="58" cy="56" r="11" fill="#0C4B59"/>
+        <circle cx="53" cy="51" r="3.4" fill="#CBE8EE"/>
+        <circle cx="64" cy="60" r="1.8" fill="#CBE8EE" opacity="0.7"/>
+        <path d="M98 14 L100 20 L106 22 L100 24 L98 30 L96 24 L90 22 L96 20 Z" fill="#B07734"/>
+    </svg>
+
+    <!-- 3. Vali du lịch -->
+    <svg class="travel-sticker stk-suitcase" viewBox="0 0 108 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M38 30 V19 C38 14 42 11 47 11 H61 C66 11 70 14 70 19 V30" stroke="#0C4B59" stroke-width="6" stroke-linecap="round"/>
+        <rect x="16" y="30" width="76" height="68" rx="14" fill="#2D755E" stroke="#FFFFFF" stroke-width="8"/>
+        <rect x="30" y="34" width="9" height="60" rx="4" fill="#1D5241" opacity="0.5"/>
+        <rect x="69" y="34" width="9" height="60" rx="4" fill="#1D5241" opacity="0.5"/>
+        <circle cx="54" cy="59" r="11" fill="#FAF2E4" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="54" cy="59" r="5" fill="#C75D4E"/>
+        <rect x="24" y="75" width="22" height="10" rx="4" fill="#F0C5BE" transform="rotate(-8 35 80)"/>
+        <circle cx="31" cy="102" r="6" fill="#152B34" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="77" cy="102" r="6" fill="#152B34" stroke="#FFFFFF" stroke-width="3"/>
+    </svg>
+
+    <!-- 4. La bàn hải trình -->
+    <svg class="travel-sticker stk-compass" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="56" cy="14" r="6" stroke="#B07734" stroke-width="4"/>
+        <circle cx="56" cy="59" r="37" fill="#FAF2E4" stroke="#FFFFFF" stroke-width="9"/>
+        <circle cx="56" cy="59" r="33" stroke="#136B7E" stroke-width="4"/>
+        <circle cx="56" cy="59" r="24" fill="#E6F4F7"/>
+        <polygon points="56,31 63,59 56,55 49,59" fill="#C75D4E"/>
+        <polygon points="56,87 63,59 56,63 49,59" fill="#0C4B59"/>
+        <circle cx="56" cy="59" r="4.5" fill="#B07734" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="56" cy="27" r="2" fill="#0C4B59"/>
+        <circle cx="88" cy="59" r="2" fill="#0C4B59"/>
+        <circle cx="56" cy="91" r="2" fill="#0C4B59"/>
+        <circle cx="24" cy="59" r="2" fill="#0C4B59"/>
+    </svg>
+
+    <!-- 5. Hộ chiếu & Vé máy bay -->
+    <svg class="travel-sticker stk-passport" viewBox="0 0 118 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="rotate(14 70 52)">
+            <rect x="44" y="16" width="54" height="72" rx="9" fill="#FAF2E4" stroke="#FFFFFF" stroke-width="7"/>
+            <line x1="54" y1="34" x2="86" y2="34" stroke="#B07734" stroke-width="3" stroke-linecap="round"/>
+            <line x1="54" y1="45" x2="80" y2="45" stroke="#DEC39A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="54" y="56" width="28" height="18" rx="4" fill="#FCEEEB"/>
+        </g>
+        <g transform="rotate(-9 44 62)">
+            <rect x="18" y="24" width="54" height="72" rx="10" fill="#136B7E" stroke="#FFFFFF" stroke-width="7"/>
+            <circle cx="45" cy="55" r="14" stroke="#F8E4C0" stroke-width="2.4"/>
+            <ellipse cx="45" cy="55" rx="6.5" ry="14" stroke="#F8E4C0" stroke-width="1.8"/>
+            <line x1="31" y1="55" x2="59" y2="55" stroke="#F8E4C0" stroke-width="1.8"/>
+            <rect x="30" y="77" width="30" height="4.5" rx="2" fill="#F8E4C0"/>
+        </g>
+    </svg>
+
+    <!-- 6. Bát ẩm thực nóng hổi (đại diện sở thích văn hóa & ẩm thực) -->
+    <svg class="travel-sticker stk-food" viewBox="0 0 118 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M40 24 C36 18, 42 13, 39 8" stroke="#B07734" stroke-width="3" stroke-linecap="round"/>
+        <path d="M58 21 C54 15, 60 10, 57 5" stroke="#B07734" stroke-width="3" stroke-linecap="round"/>
+        <path d="M76 24 C72 18, 78 13, 75 8" stroke="#B07734" stroke-width="3" stroke-linecap="round"/>
+        <line x1="76" y1="45" x2="104" y2="17" stroke="#805420" stroke-width="5" stroke-linecap="round"/>
+        <line x1="68" y1="46" x2="96" y2="27" stroke="#B07734" stroke-width="5" stroke-linecap="round"/>
+        <path d="M18 46 H98 C98 76 80 90 58 90 C36 90 18 76 18 46 Z" fill="#C75D4E" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <ellipse cx="58" cy="46" rx="39" ry="10" fill="#FAF2E4" stroke="#FFFFFF" stroke-width="4"/>
+        <path d="M36 46 Q46 39 58 46 T80 46" stroke="#D9A86C" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="46" cy="44" r="3.4" fill="#2D755E"/>
+        <circle cx="69" cy="44" r="3.2" fill="#2D755E"/>
+        <circle cx="46" cy="67" r="2.6" fill="#3B1410"/>
+        <circle cx="70" cy="67" r="2.6" fill="#3B1410"/>
+        <ellipse cx="38" cy="72" rx="4" ry="2.2" fill="#F6C9C0" opacity="0.75"/>
+        <ellipse cx="78" cy="72" rx="4" ry="2.2" fill="#F6C9C0" opacity="0.75"/>
+        <path d="M53 72 Q58 77 63 72" stroke="#3B1410" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="40" y="88" width="36" height="8" rx="4" fill="#943D31" stroke="#FFFFFF" stroke-width="4"/>
+    </svg>
+
+    <!-- THANH MENU -->
+    <nav class="navbar" aria-label="Điều hướng chính">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-brand">
+                <span class="nav-brand-dot" aria-hidden="true">TH</span>
+                <span>Thúy Hường • Du lịch học</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Giới thiệu</a></li>
+                <li><a href="#hobbies">Sở thích</a></li>
+                <li><a href="#goals">Định hướng</a></li>
+                <li><a href="#journey">6 Tuần</a></li>
+                <li><a href="#library">Lưu trữ</a></li>
+                <li><a href="#conclusion">Lời kết</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- HERO CÓ AVATAR -->
+        <section id="hero" class="hero fade-up visible">
+            <div>
+                <span class="hero-eyebrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    Quản trị Dịch vụ Du lịch &amp; Lữ hành • Khoa Du lịch học – USSH
+                </span>
+
+                <h1 class="hero-title">
+                    <span class="name-accent">Phạm Thị Thúy Hường</span>
+                </h1>
+
+                <div class="hero-meta">
+                    <span class="meta-pill ocean">MSV: 25031622</span>
+                    <span class="meta-pill sand">Lớp: K70 QTDVDLVLH</span>
+                    <span class="meta-pill palm">VNU1001 QHX 9</span>
+                </div>
+
+                <p class="hero-intro">
+                    Chào bạn! Mình là Thúy Hường, sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành tại Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN. Mình thích xê dịch, tìm hiểu văn hóa – ẩm thực địa phương và mong sau này được làm một hướng dẫn viên, kể chuyện về những vùng đất mình yêu theo cách gần gũi nhất.
+                </p>
+                <p class="hero-intro">
+                    Trang này lưu giữ 6 bài thực hành môn Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo: từ sắp xếp tệp trên Windows, tra cứu nguồn học thuật ngành du lịch, viết prompt cho ChatGPT, làm việc nhóm cho dự án túi an toàn trekking, thiết kế tạp chí số đến xây dựng nguyên tắc dùng AI có trách nhiệm.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#journey" class="btn-primary">
+                        <span>Xem 6 tuần thực hành</span>
+                        <span aria-hidden="true">⟶</span>
+                    </a>
+                    <a href="#library" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span>Mở kho 6 PDF</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats" aria-label="Tóm tắt nhanh kết quả học phần">
+                    <div class="h-stat">
+                        <strong>06</strong>
+                        <span>báo cáo thực hành (65 trang)</span>
+                    </div>
+                    <div class="h-stat">
+                        <strong>12</strong>
+                        <span>nguồn học thuật đánh giá</span>
+                    </div>
+                    <div class="h-stat">
+                        <strong>04</strong>
+                        <span>công cụ cộng tác nhóm</span>
+                    </div>
+                    <div class="h-stat">
+                        <strong>07</strong>
+                        <span>nguyên tắc dùng AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KHUNG AVATAR KIỂU BƯU THIẾP BIỂN -->
+            <div class="avatar-stage">
+                <div class="avatar-backdrop" aria-hidden="true"></div>
+                <div class="washi-tape" aria-hidden="true"></div>
+
+                <!-- 2 sticker nhỏ ghim góc khung ảnh -->
+                <svg class="pin-charm pin-shell-corner" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="24" fill="#FFFDFB" stroke="#FFFFFF" stroke-width="5"/>
+                    <circle cx="32" cy="32" r="21" fill="#FCEEEB"/>
+                    <path d="M32 14 L36.8 25.2 L49 26.2 L39.8 34.2 L42.5 46.2 L32 39.8 L21.5 46.2 L24.2 34.2 L15 26.2 L27.2 25.2 Z" fill="#C75D4E" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="32" cy="31.5" r="3.2" fill="#FAF2E4"/>
+                </svg>
+
+                <svg class="pin-charm pin-tag-corner" viewBox="0 0 124 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="4" y="7" width="116" height="36" rx="18" fill="#136B7E" stroke="#FFFFFF" stroke-width="4.5"/>
+                    <circle cx="21" cy="25" r="3.8" fill="#FAF2E4"/>
+                    <text x="68" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11">DU LỊCH • K70</text>
+                </svg>
+
+                <div class="avatar-frame">
+                    <div class="avatar-inner">
+                        <img src="avatar.jpg" alt="Ảnh chân dung Phạm Thị Thúy Hường trên bãi biển" loading="eager">
+                    </div>
+                </div>
+
+                <div class="avatar-caption-card">
+                    <div class="cap-left">
+                        <span class="cap-dot" aria-hidden="true"></span>
+                        <span>
+                            <span class="cap-name">Khoa Du lịch học</span>
+                            <span class="cap-sub">USSH – ĐHQGHN • Kỳ 1 (2026–2027)</span>
+                        </span>
+                    </div>
+                    <span class="cap-code">25031622</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION SỞ THÍCH CÁ NHÂN -->
+        <section id="hobbies" class="section-block">
+            <div class="section-head fade-up">
+                <span class="section-kicker sand">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Những điều mình mê
+                </span>
+                <h2>Sở thích &amp; Mối quan tâm</h2>
+                <p>Từ ẩm thực địa phương, câu chuyện văn hóa cho tới những chuyến đi khám phá — điều gì gắn với trải nghiệm thật đều khiến mình thấy hào hứng.</p>
+            </div>
+
+            <div class="hobby-grid">
+                <article class="hobby-card fade-up" style="--delay: 0ms">
+                    <div class="hobby-icon-row">
+                        <div class="hobby-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <span class="hobby-num">01</span>
+                    </div>
+                    <h3>Tìm hiểu văn hóa bản địa</h3>
+                    <p>Thích nghe câu chuyện phía sau từng nếp sống, phong tục và di sản của mỗi vùng đất — vì đi một nơi mà hiểu văn hóa ở đó thì chuyến đi mới thật sự ở lại lâu.</p>
+                </article>
+
+                <article class="hobby-card coral fade-up" style="--delay: 60ms">
+                    <div class="hobby-icon-row">
+                        <div class="hobby-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                        </div>
+                        <span class="hobby-num">02</span>
+                    </div>
+                    <h3>Khám phá ẩm thực</h3>
+                    <p>Mê tìm hiểu đặc sản, cách nấu và thói quen ăn uống theo từng miền. Với mình, ngồi thử một món địa phương ngay tại quán nhỏ ven đường luôn là kỷ niệm đáng nhớ nhất.</p>
+                </article>
+
+                <article class="hobby-card sand fade-up" style="--delay: 120ms">
+                    <div class="hobby-icon-row">
+                        <div class="hobby-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <span class="hobby-num">03</span>
+                    </div>
+                    <h3>Du lịch &amp; trải nghiệm mới</h3>
+                    <p>Thích xách balo đi tới những nơi chưa từng đặt chân tới, từ bãi biển thoáng gió đến cung đường trekking nhiều thử thách để tự rèn tính chủ động.</p>
+                </article>
+
+                <article class="hobby-card palm fade-up" style="--delay: 40ms">
+                    <div class="hobby-icon-row">
+                        <div class="hobby-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+                        </div>
+                        <span class="hobby-num">04</span>
+                    </div>
+                    <h3>Giới thiệu &amp; lan tỏa văn hóa</h3>
+                    <p>Mình thích chia sẻ lại những điều hay đã thấy, đã học và ấp ủ mong muốn trở thành một đại sứ văn hóa nhỏ — mang hình ảnh Việt Nam đến gần mọi người hơn.</p>
+                </article>
+
+                <article class="hobby-card fade-up" style="--delay: 100ms">
+                    <div class="hobby-icon-row">
+                        <div class="hobby-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </div>
+                        <span class="hobby-num">05</span>
+                    </div>
+                    <h3>Sáng tạo ấn phẩm du lịch</h3>
+                    <p>Thích tự chọn ảnh, chỉnh màu xanh – trắng – be tối giản và sắp chữ thành bài viết kiểu tạp chí trên Canva sao cho thông tin vừa rõ ràng vừa dễ xem.</p>
+                </article>
+
+                <article class="hobby-card coral fade-up" style="--delay: 160ms">
+                    <div class="hobby-icon-row">
+                        <div class="hobby-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
+                        <span class="hobby-num">06</span>
+                    </div>
+                    <h3>Theo dõi xu hướng Gen Z</h3>
+                    <p>Hay để ý cách bạn trẻ chọn điểm đến qua TikTok, Instagram hay xu hướng du lịch một mình (Solo Travel) để hiểu khách du lịch trẻ thực sự cần điều gì.</p>
+                </article>
+            </div>
+
+            <div class="hobby-pills-strip fade-up" style="--delay: 120ms">
+                <span class="interest-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                    Khám phá vùng đất mới
+                </span>
+                <span class="interest-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                    Ẩm thực vùng miền
+                </span>
+                <span class="interest-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Đại sứ văn hóa
+                </span>
+                <span class="interest-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Du lịch trải nghiệm
+                </span>
+                <span class="interest-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Nội dung truyền thông số
+                </span>
+                <span class="interest-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+                    Học ngoại ngữ cùng AI
+                </span>
+            </div>
+        </section>
+
+        <!-- SECTION ĐỊNH HƯỚNG TƯƠNG LAI & MỤC TIÊU -->
+        <section id="goals" class="section-block">
+            <div class="goals-wrapper fade-up">
+                <!-- Sóng biển nhỏ trang trí đáy khung -->
+                <svg class="goals-wave-decor" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M0 40 C200 95, 420 0, 660 52 C880 100, 1050 20, 1200 50 L1200 100 L0 100 Z" fill="#CBE8EE"/>
+                    <path d="M0 64 C240 28, 480 98, 760 58 C970 30, 1100 76, 1200 62 L1200 100 L0 100 Z" fill="#E8CFA8" opacity="0.55"/>
+                </svg>
+
+                <div class="goals-content">
+                    <h3>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                        <span>Định hướng &amp; Mục tiêu</span>
+                    </h3>
+                    <p>
+                        Định hướng rõ nhất của mình là trở thành một <strong>Hướng dẫn viên du lịch</strong> vững nghiệp vụ dịch vụ – lữ hành, đồng thời biết tận dụng công nghệ số để tìm thông tin nhanh, kiểm chứng chuẩn và kết nối tốt hơn với du khách.
+                    </p>
+                    <p>
+                        Xa hơn một chút, mình muốn rèn ngoại ngữ thật chắc để có thể dẫn các đoàn khách quốc tế, tự tin giới thiệu vẻ đẹp văn hóa và ẩm thực Việt Nam bằng góc nhìn chân thật của mình.
+                    </p>
+
+                    <div class="focus-tags">
+                        <span class="focus-tag">Hướng dẫn viên du lịch</span>
+                        <span class="focus-tag palm">Xây dựng tour &amp; lịch trình</span>
+                        <span class="focus-tag sand">Truyền thông du lịch</span>
+                        <span class="focus-tag coral">Hướng dẫn viên quốc tế</span>
+                    </div>
+
+                    <div class="roadmap-list">
+                        <div class="roadmap-step">
+                            <span class="step-num">01</span>
+                            <span>Rèn luyện vững vàng nghiệp vụ du lịch – lữ hành qua bài học và trải nghiệm thực tế</span>
+                        </div>
+                        <div class="roadmap-step">
+                            <span class="step-num">02</span>
+                            <span>Làm chủ công nghệ số và kỹ năng tìm kiếm, sàng lọc thông tin đa nguồn cho nghề hướng dẫn</span>
+                        </div>
+                        <div class="roadmap-step">
+                            <span class="step-num">03</span>
+                            <span>Ứng dụng AI hỗ trợ thiết kế tour, lên lịch trình và xây dựng nội dung truyền thông du lịch</span>
+                        </div>
+                        <div class="roadmap-step">
+                            <span class="step-num">04</span>
+                            <span>Tận dụng AI trong việc học ngoại ngữ để hướng tới mục tiêu trở thành hướng dẫn viên quốc tế</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quote-column">
+                    <div class="motto-card">
+                        <span class="motto-mark" aria-hidden="true">“</span>
+                        <blockquote>
+                            Một chuyến đi đáng nhớ không chỉ nằm ở những nơi ta đặt chân đến, mà còn là cách ta kể lại câu chuyện văn hóa, giữ vững sự an toàn và hiểu mình hơn khi trở về.
+                        </blockquote>
+                        <div class="motto-author">Góc nhìn của mình • Thúy Hường</div>
+                    </div>
+
+                    <div class="stamp-row">
+                        <div class="goal-stamp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                            <strong>AI có trách nhiệm</strong>
+                            <span>7 nguyên tắc cá nhân</span>
+                        </div>
+                        <div class="goal-stamp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <strong>HDV tương lai</strong>
+                            <span>Nghiệp vụ + Công nghệ số</span>
+                        </div>
+                    </div>
+
+                    <div class="purpose-strip">
+                        <strong>Ý nghĩa của hồ sơ học tập</strong>
+                        Tổng hợp kỹ năng số đã rèn qua môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo, lưu trữ 6 bài tập gọn gàng để dễ tra cứu, chia sẻ và giới thiệu năng lực cá nhân trong học tập cũng như công việc sau này.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6 TUẦN THỰC HÀNH -->
+        <section id="journey" class="section-block">
+            <div class="section-head fade-up">
+                <span class="section-kicker palm">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    Học phần VNU1001 QHX 9
+                </span>
+                <h2>6 bài thực hành đã hoàn thành</h2>
+                <p>Bấm vào từng thẻ để xem nhanh mục tiêu, công cụ mình đã dùng và mở thẳng báo cáo PDF gốc.</p>
+            </div>
+
+            <div class="filter-bar fade-up" role="tablist" aria-label="Lọc bài thực hành theo nhóm kỹ năng">
+                <button type="button" class="filter-btn active" data-filter="all">Tất cả (6)</button>
+                <button type="button" class="filter-btn" data-filter="foundation">Tệp &amp; Học thuật</button>
+                <button type="button" class="filter-btn" data-filter="collab">Dự án nhóm</button>
+                <button type="button" class="filter-btn" data-filter="ai">Prompt &amp; Đạo đức AI</button>
+            </div>
+
+            <div class="project-grid stagger-on" id="projectGrid">
+
+                <!-- Tuần 1 -->
+                <article class="project-card fade-up" data-cat="foundation" data-accent="ocean" style="--delay: 0ms" role="button" tabindex="0" onclick="openModal('w1')" onkeydown="handleKey(event, 'w1')">
+                    <div class="card-top-row">
+                        <span class="week-badge">Bài tập 1 • Tuần 1</span>
+                        <span class="card-sticker-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="proj-title">Quản lý tệp tin và thư mục trên Windows</h3>
+                    <p class="proj-desc">Thực hành đủ 12 bước trên File Explorer tại ổ DU LIEU (D:): tạo thư mục ThucHanh_PhamThiThuyHuong, thư mục con TaiLieu, đổi tên GhiChu.txt thành GhiChuQuanTrong.txt, sao chép, di chuyển DiChuyen.txt, xóa vĩnh viễn và khôi phục từ Recycle Bin.</p>
+                    <div class="proj-tags">
+                        <span class="mini-tag">File Explorer</span>
+                        <span class="mini-tag">12 bước</span>
+                        <span class="mini-tag">Recycle Bin</span>
+                    </div>
+                    <div class="proj-footer">
+                        <span class="proj-date">19/10/2026</span>
+                        <span class="proj-read">Xem chi tiết <span>⟶</span></span>
+                    </div>
+                </article>
+
+                <!-- Tuần 2 -->
+                <article class="project-card fade-up" data-cat="foundation" data-accent="sand" style="--delay: 70ms" role="button" tabindex="0" onclick="openModal('w2')" onkeydown="handleKey(event, 'w2')">
+                    <div class="card-top-row">
+                        <span class="week-badge">Bài tập 2 • Tuần 2</span>
+                        <span class="card-sticker-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="proj-title">Tìm kiếm và đánh giá nguồn tin học thuật</h3>
+                    <p class="proj-desc">Phân tích ảnh hưởng của mạng xã hội đến quyết định chọn điểm đến du lịch của Gen Z Việt Nam. Sàng lọc và chấm sơ bộ 12 nguồn (10 bài báo khoa học, sách Kotler et al. và UN Tourism) theo thang 10 với 5 tiêu chí, trích dẫn chuẩn Harvard.</p>
+                    <div class="proj-tags">
+                        <span class="mini-tag">12 tài liệu</span>
+                        <span class="mini-tag">Chuẩn Harvard</span>
+                        <span class="mini-tag">Du lịch Gen Z</span>
+                    </div>
+                    <div class="proj-footer">
+                        <span class="proj-date">25/10/2026</span>
+                        <span class="proj-read">Xem chi tiết <span>⟶</span></span>
+                    </div>
+                </article>
+
+                <!-- Tuần 3 -->
+                <article class="project-card fade-up" data-cat="ai" data-accent="palm" style="--delay: 40ms" role="button" tabindex="0" onclick="openModal('w3')" onkeydown="handleKey(event, 'w3')">
+                    <div class="card-top-row">
+                        <span class="week-badge">Bài tập 3 • Tuần 3</span>
+                        <span class="card-sticker-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="proj-title">Viết Prompt hiệu quả cho tác vụ học tập</h3>
+                    <p class="proj-desc">Thử nghiệm 3 cấp độ câu lệnh (Cơ bản – Cải tiến – Nâng cao) trên ChatGPT với 3 bài toán ngành du lịch: tóm tắt nghiên cứu TP.HCM trên ResearchGate, giải thích e-WOM và tạo 12 câu ôn tập phân tầng kèm ràng buộc không bịa số liệu.</p>
+                    <div class="proj-tags">
+                        <span class="mini-tag">ChatGPT</span>
+                        <span class="mini-tag">e-WOM</span>
+                        <span class="mini-tag">3 tác vụ</span>
+                    </div>
+                    <div class="proj-footer">
+                        <span class="proj-date">08/11/2026</span>
+                        <span class="proj-read">Xem chi tiết <span>⟶</span></span>
+                    </div>
+                </article>
+
+                <!-- Tuần 4 -->
+                <article class="project-card fade-up" data-cat="collab" data-accent="coral" style="--delay: 110ms" role="button" tabindex="0" onclick="openModal('w4')" onkeydown="handleKey(event, 'w4')">
+                    <div class="card-top-row">
+                        <span class="week-badge">Bài tập 4 • Tuần 4</span>
+                        <span class="card-sticker-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="proj-title">Dự án nhóm WANDERSAFE – Travel Safety Pouch</h3>
+                    <p class="proj-desc">Phối hợp Nhóm 4 – ĐMST bằng Trello, Google Docs, Google Drive và Zalo. Mình phụ trách mục 1.2 Phân khúc khách hàng chính: phân tích xu hướng trekking, dẫn chứng sự cố lạc đường ở Tam Đảo và nhật ký làm việc 7 ngày.</p>
+                    <div class="proj-tags">
+                        <span class="mini-tag">WANDERSAFE</span>
+                        <span class="mini-tag">Trello • Docs</span>
+                        <span class="mini-tag">Drive • Zalo</span>
+                    </div>
+                    <div class="proj-footer">
+                        <span class="proj-date">15/11/2026</span>
+                        <span class="proj-read">Xem chi tiết <span>⟶</span></span>
+                    </div>
+                </article>
+
+                <!-- Tuần 5 -->
+                <article class="project-card fade-up" data-cat="ai" data-accent="palm" style="--delay: 60ms" role="button" tabindex="0" onclick="openModal('w5')" onkeydown="handleKey(event, 'w5')">
+                    <div class="card-top-row">
+                        <span class="week-badge">Bài tập 5 • Tuần 5</span>
+                        <span class="card-sticker-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="proj-title">Tạp chí số: Du lịch một mình (Solo Travel)</h3>
+                    <p class="proj-desc">Kết hợp ChatGPT, Gemini và Canva AI tạo ấn phẩm tạp chí 4 trang tông xanh lá – trắng – be cùng bài phân tích xu hướng Solo Travel của người trẻ Việt Nam, đối chiếu số liệu Booking.com (2024) và nghiên cứu tại Đà Nẵng (2025).</p>
+                    <div class="proj-tags">
+                        <span class="mini-tag">Solo Travel</span>
+                        <span class="mini-tag">ChatGPT • Gemini</span>
+                        <span class="mini-tag">Canva AI</span>
+                    </div>
+                    <div class="proj-footer">
+                        <span class="proj-date">27/11/2026</span>
+                        <span class="proj-read">Xem chi tiết <span>⟶</span></span>
+                    </div>
+                </article>
+
+                <!-- Tuần 6 -->
+                <article class="project-card fade-up" data-cat="ai" data-accent="ocean" style="--delay: 130ms" role="button" tabindex="0" onclick="openModal('w6')" onkeydown="handleKey(event, 'w6')">
+                    <div class="card-top-row">
+                        <span class="week-badge">Bài tập 6 • Tuần 6</span>
+                        <span class="card-sticker-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="proj-title">Sử dụng AI có trách nhiệm trong học tập</h3>
+                    <p class="proj-desc">So sánh Khung năng lực AI của USSH (6 miền năng lực) với quy định NCKH tại ULIS (QĐ 1752/QĐ-ĐHNN), thực hành 3 prompt kèm kiểm chứng và khai báo minh bạch, rút ra 7 nguyên tắc cá nhân cùng infographic nhắc nhớ.</p>
+                    <div class="proj-tags">
+                        <span class="mini-tag">Khung AI USSH</span>
+                        <span class="mini-tag">So sánh ULIS</span>
+                        <span class="mini-tag">7 nguyên tắc</span>
+                    </div>
+                    <div class="proj-footer">
+                        <span class="proj-date">2026 • Đạo đức AI</span>
+                        <span class="proj-read">Xem chi tiết <span>⟶</span></span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- KHO LƯU TRỮ 6 FILE PDF (KHỚP CHÍNH XÁC TÊN TỆP ĐÍNH KÈM: BÀI TẬP 1.pdf -> BÀI TẬP 6.pdf) -->
+        <section id="library" class="library-section">
+            <div class="section-head fade-up">
+                <span class="section-kicker">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Kho tài liệu
+                </span>
+                <h2>Lưu trữ 6 báo cáo PDF</h2>
+                <p>Liên kết trỏ đúng tên tệp gốc (BÀI TẬP 1.pdf đến BÀI TẬP 6.pdf) — chỉ cần đặt cùng thư mục với tệp HTML này là mở xem được ngay.</p>
+            </div>
+
+            <div class="library-grid">
+                <a href="BÀI TẬP 1.pdf" target="_blank" rel="noopener" class="pdf-card fade-up" style="--delay: 0ms">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </span>
+                    <span class="pdf-info">
+                        <span class="pdf-week-label">BÀI TẬP 1.pdf</span>
+                        <span class="pdf-name">Quản lý tệp tin và thư mục trên Windows</span>
+                        <span class="pdf-meta">9 trang • File Explorer</span>
+                    </span>
+                    <span class="pdf-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="BÀI TẬP 2.pdf" target="_blank" rel="noopener" class="pdf-card fade-up" style="--delay: 60ms">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </span>
+                    <span class="pdf-info">
+                        <span class="pdf-week-label">BÀI TẬP 2.pdf</span>
+                        <span class="pdf-name">Tìm kiếm và đánh giá nguồn tin học thuật</span>
+                        <span class="pdf-meta">9 trang • 12 tài liệu chuẩn Harvard</span>
+                    </span>
+                    <span class="pdf-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="BÀI TẬP 3.pdf" target="_blank" rel="noopener" class="pdf-card fade-up" style="--delay: 100ms">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </span>
+                    <span class="pdf-info">
+                        <span class="pdf-week-label">BÀI TẬP 3.pdf</span>
+                        <span class="pdf-name">Viết Prompt hiệu quả cho các tác vụ học tập</span>
+                        <span class="pdf-meta">8 trang • 3 tác vụ &amp; 3 cấp độ</span>
+                    </span>
+                    <span class="pdf-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="BÀI TẬP 4.pdf" target="_blank" rel="noopener" class="pdf-card fade-up" style="--delay: 140ms">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </span>
+                    <span class="pdf-info">
+                        <span class="pdf-week-label">BÀI TẬP 4.pdf</span>
+                        <span class="pdf-name">Dự án WANDERSAFE – Hợp tác trực tuyến</span>
+                        <span class="pdf-meta">9 trang • Trello, Docs, Drive &amp; Zalo</span>
+                    </span>
+                    <span class="pdf-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="BÀI TẬP 5.pdf" target="_blank" rel="noopener" class="pdf-card fade-up" style="--delay: 180ms">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </span>
+                    <span class="pdf-info">
+                        <span class="pdf-week-label">BÀI TẬP 5.pdf</span>
+                        <span class="pdf-name">Tạp chí điện tử: Du lịch một mình (Solo Travel)</span>
+                        <span class="pdf-meta">18 trang • ChatGPT, Gemini &amp; Canva AI</span>
+                    </span>
+                    <span class="pdf-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="BÀI TẬP 6.pdf" target="_blank" rel="noopener" class="pdf-card fade-up" style="--delay: 220ms">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </span>
+                    <span class="pdf-info">
+                        <span class="pdf-week-label">BÀI TẬP 6.pdf</span>
+                        <span class="pdf-name">Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</span>
+                        <span class="pdf-meta">12 trang • Khung AI USSH &amp; Infographic</span>
+                    </span>
+                    <span class="pdf-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- LỜI KẾT -->
+        <section id="conclusion" class="conclusion fade-up">
+            <svg class="conclusion-seal" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="40" r="30" fill="#FFFDFB" stroke="#FFFFFF" stroke-width="6"/>
+                <circle cx="40" cy="40" r="27" fill="#E6F4F7" stroke="#B5DAE2" stroke-width="2"/>
+                <polygon points="40,18 46,40 40,36 34,40" fill="#C75D4E"/>
+                <polygon points="40,62 46,40 40,44 34,40" fill="#136B7E"/>
+                <circle cx="40" cy="40" r="4" fill="#B07734" stroke="#FFFFFF" stroke-width="1.8"/>
+            </svg>
+
+            <h3>Đôi dòng sau 6 tuần học</h3>
+            <p>
+                Hoàn thành 6 bài tập của học phần Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo, điều thực tế nhất mình giữ lại được là cách làm việc ngăn nắp hơn: biết quản lý thư mục khoa học, tìm và kiểm tra độ tin cậy của tài liệu, đặt prompt rõ ràng hơn, cũng như phối hợp nhịp nhàng với nhóm khi làm dự án trực tuyến.
+            </p>
+            <p>
+                Với sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành, AI gợi ý lịch trình, dịch thuật hay thiết kế nội dung rất nhanh, nhưng kỹ năng thuyết minh, giao tiếp với du khách và kiểm tra thông tin thực tế vẫn là thứ phải tự rèn mỗi ngày. Trang hồ sơ này sẽ là một mốc nhỏ để mình nhìn lại và tiếp tục bổ sung thêm kiến thức, ngoại ngữ cùng trải nghiệm trên con đường trở thành hướng dẫn viên du lịch.
+            </p>
+            <p>
+                Cảm ơn bạn đã dành thời gian ghé qua xem hồ sơ học tập của mình tại USSH nhé!
+            </p>
+            <div class="sign-wrap">
+                <span class="sign-name">Phạm Thị Thúy Hường</span>
+                <span class="sign-sub">K70 QTDVDLVLH • Khoa Du lịch học • USSH – ĐHQGHN</span>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            Phạm Thị Thúy Hường &bull; MSV: 25031622 &bull; Lớp: K70 QTDVDLVLH (QHX9-QHX10) &bull; Học phần: VNU1001 QHX 9<br>
+            Khoa Du lịch học &bull; Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN
+        </footer>
+
+    </main>
+
+    <!-- NÚT CUỘN LÊN ĐẦU TRANG CÓ VÒNG TIẾN TRÌNH -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Cuộn lên đầu trang">
+        <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="ring-track" cx="24" cy="24" r="21"></circle>
+            <circle class="ring-fill" id="ringFill" cx="24" cy="24" r="21"></circle>
+        </svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- MODAL CHI TIẾT -->
+    <div id="logModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content" id="modalContent" data-accent="ocean">
+            <button class="close-btn" type="button" aria-label="Đóng cửa sổ" onclick="closeModal()">✕</button>
+            <p id="modal-subtitle" class="modal-sub"></p>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p class="modal-context" id="modal-context"></p>
+            <div id="modal-logs"></div>
+            <div class="modal-pdf-wrap">
+                <span class="modal-file-tag" id="modal-file-tag"></span>
+                <a id="modal-pdf-link" class="modal-pdf-btn" href="#" target="_blank" rel="noopener">Mở file PDF đầy đủ ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('main section[id]');
+        const progressBar = document.getElementById('readingProgress');
+        const backToTopBtn = document.getElementById('backToTop');
+        const ringFill = document.getElementById('ringFill');
+        const ringCircumference = 2 * Math.PI * 21;
+        ringFill.style.strokeDasharray = ringCircumference;
+        ringFill.style.strokeDashoffset = ringCircumference;
+
+        // Cuộn mượt khi bấm menu
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        const offset = target.getBoundingClientRect().top + window.scrollY - 78;
+                        window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Thanh tiến trình đọc + vòng tròn nút cuộn + cập nhật active menu
+        function updateScrollUI() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+            progressBar.style.width = (ratio * 100) + '%';
+            ringFill.style.strokeDashoffset = ringCircumference * (1 - ratio);
+            backToTopBtn.classList.toggle('show', scrollTop > 400);
+
+            let currentId = 'hero';
+            sections.forEach(sec => {
+                if (scrollTop >= sec.offsetTop - 165) {
+                    currentId = sec.id;
+                }
+            });
+            if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40) {
+                currentId = 'conclusion';
+            }
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            });
+        }
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+        window.addEventListener('load', updateScrollUI);
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Hiệu ứng fade-up / stagger khi cuộn trang
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+        fadeElements.forEach(el => {
+            if (!el.classList.contains('visible')) {
+                appearObserver.observe(el);
+            }
+        });
+
+        // Bộ lọc nhóm kỹ năng cho 6 bài thực hành
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectGrid = document.getElementById('projectGrid');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                projectGrid.classList.toggle('stagger-on', filter === 'all');
+
+                projectCards.forEach(card => {
+                    const match = filter === 'all' || card.dataset.cat === filter;
+                    card.classList.toggle('is-hidden', !match);
+                    if (match) {
+                        card.classList.add('visible');
+                    }
+                });
+            });
+        });
+
+        // Dữ liệu chi tiết khớp đúng nội dung 6 báo cáo BÀI TẬP 1.pdf -> BÀI TẬP 6.pdf
+        const logsData = {
+            w1: {
+                accent: 'ocean',
+                subtitle: 'BÀI TẬP 1 • TUẦN 1',
+                title: 'Quản lý tệp tin và thư mục trên Windows',
+                context: '12 bước thực hành File Explorer trên ổ DU LIEU (D:) • K70 QTDVDLVLH • 19/10/2026',
+                pdf: 'BÀI TẬP 1.pdf',
+                logs: [
+                    {
+                        heading: '12 bước đã thực hành',
+                        items: [
+                            'Mở File Explorer, truy cập ổ DU LIEU (D:) và tạo thư mục chính ThucHanh_PhamThiThuyHuong.',
+                            'Vào trong thư mục vừa tạo, tạo tệp văn bản GhiChu.txt rồi đổi tên (Rename) thành GhiChuQuanTrong.txt.',
+                            'Tạo thư mục con TaiLieu và sao chép (Copy & Paste) GhiChuQuanTrong.txt vào trong TaiLieu.',
+                            'Tạo tệp DiChuyen.txt rồi di chuyển (Cut & Paste) sang TaiLieu — xác nhận tệp gốc không còn ở thư mục ngoài.',
+                            'Xóa tạm GhiChuQuanTrong.txt trong TaiLieu (chuyển vào Thùng rác), xóa vĩnh viễn DiChuyen.txt bằng Shift + Delete.',
+                            'Mở Recycle Bin, bấm Restore để khôi phục GhiChuQuanTrong.txt về đúng vị trí ban đầu trong TaiLieu.'
+                        ]
+                    },
+                    {
+                        heading: 'Điều mình nắm chắc sau bài tập',
+                        items: [
+                            'Phân biệt rõ Copy (Ctrl + C) giữ lại bản gốc và Cut (Ctrl + X) chuyển hẳn tệp sang nơi mới.',
+                            'Cẩn thận giữa Delete thường (còn khôi phục được từ Thùng rác) và Shift + Delete (xóa vĩnh viễn không qua Recycle Bin).'
+                        ]
+                    }
+                ]
+            },
+            w2: {
+                accent: 'sand',
+                subtitle: 'BÀI TẬP 2 • TUẦN 2',
+                title: 'Tìm kiếm và đánh giá độ tin cậy của nguồn tin học thuật',
+                context: 'Chủ đề: Mạng xã hội và quyết định chọn điểm đến của Gen Z Việt Nam • 25/10/2026',
+                pdf: 'BÀI TẬP 2.pdf',
+                logs: [
+                    {
+                        heading: 'Phương pháp tìm kiếm & sàng lọc nguồn',
+                        items: [
+                            'Phân nhóm 4 nguồn chính: cơ sở dữ liệu học thuật (Google Scholar, kho lưu trữ ĐH), tạp chí chuyên ngành (Hue University Journal of Science, Journal of Tourism Futures...), sách chuyên khảo (Kotler et al.) và nguồn chính thức (UN Tourism, Cục Du lịch Quốc gia Việt Nam).',
+                            'Kết hợp từ khóa Việt–Anh xoay quanh Gen Z, TikTok, Instagram, Facebook, eWOM và ưu tiên tài liệu giai đoạn 2021–2026.',
+                            'Đánh giá theo thang 10 điểm gồm 5 tiêu chí (mỗi tiêu chí 2 điểm): tác giả, cơ quan xuất bản, phương pháp nghiên cứu, trích dẫn/DOI và tính cập nhật.'
+                        ]
+                    },
+                    {
+                        heading: 'Điểm nổi bật từ 12 tài liệu tổng hợp',
+                        items: [
+                            'Tổng hợp 10 bài báo nghiên cứu (ví dụ: khảo sát 356 khách Gen Z Hà Nội về TikTok năm 2025; 621 khách Hà Nội về eWOM năm 2026; 407 quan sát Instagram năm 2023; 203 khách Huế về Facebook năm 2026; 279 khách Việt Nam về TikTok năm 2024; bài nền tảng TPB của Jalilvand & Samiei 2012), kèm giáo trình Kotler et al. (2022) và UN Tourism.',
+                            'Phân rõ nhóm ưu tiên cao, bổ trợ lý thuyết và bối cảnh ngành; đồng thời ghi nhận giới hạn mẫu thuận tiện tại Hà Nội/Huế và ghi chú mục tác giả cần kiểm chứng thêm (tài liệu số 12).'
+                        ]
+                    }
+                ]
+            },
+            w3: {
+                accent: 'palm',
+                subtitle: 'BÀI TẬP 3 • TUẦN 3',
+                title: 'Viết Prompt hiệu quả cho các tác vụ học tập',
+                context: 'Thử nghiệm 3 cấp độ trên ChatGPT • Chủ đề Du lịch & Mạng xã hội • 08/11/2026',
+                pdf: 'BÀI TẬP 3.pdf',
+                logs: [
+                    {
+                        heading: '3 tác vụ thực hành theo 3 mức Cơ bản – Cải tiến – Nâng cao',
+                        items: [
+                            'Tóm tắt tài liệu học thuật (nghiên cứu trên ResearchGate tại TP.HCM): từ câu lệnh ngắn lên gán vai trò trợ lý nghiên cứu QTDVDLVLH, 150–200 từ, 4 mục cấu trúc, liệt kê 4 từ khóa và ghi rõ “tài liệu không đề cập” nếu thiếu dữ liệu.',
+                            'Giải thích khái niệm e-WOM (truyền miệng điện tử): nâng lên vai giảng viên Marketing du lịch trình bày 6 ý gồm định nghĩa, khác biệt với WOM trực tiếp, hình thức phổ biến, tác động hai chiều, ví dụ chọn khách sạn và 3 lưu ý kiểm tra độ tin cậy.',
+                            'Tạo bộ câu hỏi ôn tập: mở rộng từ hỏi chung sang 10 câu (5 trắc nghiệm, 3 đúng/sai, 2 tự luận) và 12 câu phân tầng (4 nhận biết, 4 thông hiểu, 4 vận dụng) bao quát e-WOM, KOL/KOC, thông tin sai lệch và hành vi đặt dịch vụ.'
+                        ]
+                    },
+                    {
+                        heading: 'Kỹ thuật & mẹo rút ra',
+                        items: [
+                            'Vận dụng role prompting, context prompting, output formatting, constraints, few-shot, yêu cầu giải thích các bước và cải tiến nhiều lượt (iterative prompting).',
+                            'Prompt dài chưa chắc tốt: quan trọng là mục tiêu rõ, có giới hạn chống bịa số liệu và luôn kiểm chứng lại với giáo trình.'
+                        ]
+                    }
+                ]
+            },
+            w4: {
+                accent: 'coral',
+                subtitle: 'BÀI TẬP 4 • TUẦN 4',
+                title: 'Ứng dụng công cụ hợp tác trực tuyến — Dự án WANDERSAFE',
+                context: 'Túi an toàn du lịch (Travel Safety Pouch) • Nhóm 4 – ĐMST • 15/11/2026',
+                pdf: 'BÀI TẬP 4.pdf',
+                logs: [
+                    {
+                        heading: 'Ý tưởng & phần việc cá nhân của mình',
+                        items: [
+                            'WANDERSAFE hướng đến bạn trẻ thích trekking, hiking và khám phá thiên nhiên với túi gọn nhẹ gồm sổ tay hướng dẫn an toàn, còi báo động, thẻ SOS, túi chống nước, checklist hành lý và thẻ thông tin khẩn cấp.',
+                            'Mình đảm nhận mục 1.2 Phân khúc khách hàng chính: nghiên cứu nhu cầu, xu hướng trekking/camping/du lịch tự túc, phân tích cạnh tranh và liên hệ vụ sinh viên Trường Đại học Đại Nam bị lạc tại Tam Đảo để làm rõ tính cấp thiết.'
+                        ]
+                    },
+                    {
+                        heading: '4 công cụ phối hợp & nhật ký 7 ngày',
+                        items: [
+                            'Phân vai rõ từng công cụ: Trello quản lý đầu việc cá nhân, Google Docs cùng soạn báo cáo và theo dõi lịch sử sửa đổi, Google Drive phân loại lưu trữ tệp, Zalo trao đổi và góp ý trong Nhóm 4 – ĐMST.',
+                            'Chia nhỏ tiến độ 7 ngày từ tìm hiểu đề tài, phân tích khách hàng đến tiếp nhận góp ý và rà soát bản cuối để không bị dồn việc.'
+                        ]
+                    }
+                ]
+            },
+            w5: {
+                accent: 'palm',
+                subtitle: 'BÀI TẬP 5 • TUẦN 5',
+                title: 'Sáng tạo tạp chí số: Du lịch một mình (Solo Travel)',
+                context: 'Xu hướng trải nghiệm của giới trẻ Việt Nam • 3 công cụ AI • 27/11/2026',
+                pdf: 'BÀI TẬP 5.pdf',
+                logs: [
+                    {
+                        heading: 'Quy trình phối hợp 3 công cụ AI',
+                        items: [
+                            'ChatGPT: dựng định hướng, bố cục và phân tích 5 nhóm nguyên nhân (tâm lý, lối sống, kinh tế, công nghệ, mạng xã hội) cho bài viết.',
+                            'Gemini: tham khảo thêm góc nhìn khác biệt (như cơ chế tâm lý, lo âu xã hội) và đối chiếu lại lập luận.',
+                            'Canva AI: thiết kế tạp chí điện tử 4 trang tối giản với tông xanh lá – trắng – be và ảnh thiên nhiên Việt Nam; sau đó mình tự biên tập câu chữ, kiểm tra số liệu và quyết định bố cục cuối cùng.'
+                        ]
+                    },
+                    {
+                        heading: 'Số liệu & góc nhìn cá nhân trong bài',
+                        items: [
+                            'Tham khảo khảo sát Gen Z Việt Nam của Booking.com (2024) ghi nhận 52% từng đi một mình trong 6 tháng trước và 72% có kế hoạch trong 12 tháng tới (có lưu ý giới hạn mẫu), cùng nghiên cứu của Phan Kim Ngân (2025) trên 482 người trẻ 18–30 tuổi tại Đà Nẵng.',
+                            'Cân bằng giữa lợi ích (tự chủ, trưởng thành, hiểu văn hóa bản địa) và thách thức (an toàn cá nhân, chi phí, cô đơn, định kiến xã hội); đồng thời nhấn mạnh tính trung thực, bản quyền và tránh phụ thuộc AI.'
+                        ]
+                    }
+                ]
+            },
+            w6: {
+                accent: 'ocean',
+                subtitle: 'BÀI TẬP 6 • TUẦN 6',
+                title: 'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',
+                context: 'Khung năng lực AI USSH • Đối chiếu ULIS • 7 nguyên tắc cá nhân',
+                pdf: 'BÀI TẬP 6.pdf',
+                logs: [
+                    {
+                        heading: 'Đối chiếu chính sách đại học',
+                        items: [
+                            'Tìm hiểu Khung năng lực AI dành cho người học của Trường ĐH KHXH&NV – ĐHQGHN (công bố tháng 10/2025, ban hành kèm quy định tháng 11/2025, hợp tác cùng Tập đoàn Meta) với 6 năng lực thích ứng lâu dài và 6 miền năng lực AI theo 4 cấp độ.',
+                            'So sánh với Quy định về NCKH, đổi mới sáng tạo và khởi nghiệp sinh viên của Trường ĐH Ngoại ngữ – ĐHQGHN (QĐ số 1752/QĐ-ĐHNN, ngày 30/9/2026): USSH nhấn mạnh phát triển năng lực toàn diện, còn ULIS gắn trách nhiệm AI vào chất lượng đầu ra nghiên cứu.'
+                        ]
+                    },
+                    {
+                        heading: 'Thực hành bài luận & 7 nguyên tắc cá nhân',
+                        items: [
+                            'Thực hiện 3 prompt trên ChatGPT cho bài luận ngành Du lịch (dựng bố cục, phân tích lợi ích, phân tích rủi ro), chỉnh sửa qua 4 bước và đính kèm mẫu khai báo sử dụng OpenAI ChatGPT minh bạch.',
+                            'Phân tích ranh giới hỗ trợ vs gian lận (ví dụ lập lịch trình Hà Nội vẫn phải tự kiểm chứng thực tế) và đúc kết 7 nguyên tắc cá nhân kèm infographic với thông điệp: “AI là công cụ, trách nhiệm thuộc về bạn!”'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const modal = document.getElementById('logModal');
+        const modalContent = document.getElementById('modalContent');
+        let lastFocusedEl = null;
+
+        function openModal(weekKey) {
+            const data = logsData[weekKey];
+            if (!data) return;
+            lastFocusedEl = document.activeElement;
+            modalContent.setAttribute('data-accent', data.accent || 'ocean');
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-context').textContent = data.context;
+            document.getElementById('modal-file-tag').textContent = 'Tệp báo cáo: ' + data.pdf;
+            document.getElementById('modal-pdf-link').href = data.pdf;
+
+            const logsContainer = document.getElementById('modal-logs');
+            logsContainer.innerHTML = '';
+
+            data.logs.forEach(section => {
+                const secDiv = document.createElement('div');
+                secDiv.className = 'log-section';
+
+                const h4 = document.createElement('h4');
+                h4.textContent = section.heading;
+                secDiv.appendChild(h4);
+
+                const ul = document.createElement('ul');
+                ul.className = 'log-list';
+                section.items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    ul.appendChild(li);
+                });
+
+                secDiv.appendChild(ul);
+                logsContainer.appendChild(secDiv);
+            });
+
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            modalContent.querySelector('.close-btn').focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('is-open');
+            document.body.style.overflow = '';
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                lastFocusedEl.focus();
+            }
+        }
+
+        function handleKey(event, weekKey) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openModal(weekKey);
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        });
+    </script>
+</body>
+</html>
